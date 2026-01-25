@@ -1,59 +1,64 @@
-// display test for C12832A1Z mbed Application Board
-// sstaub(c)2017
-
 #include "mbed.h"
 #include "C12832A1Z.h"
 #include "Small_7.h"
-#include "Fonts/ArialR12x14.h"
 
-C12832A1Z lcd(p5, p7, p6, p8, p11); // MOSI, SCK, Reset, A0, CS
+C12832A1Z lcd(p5, p7, p6, p8, p11);
 
-int main() {
-  // creating logo
-  lcd.update(MANUAL);
-  lcd.rectangle(0, 0, 127, 31);
-  lcd.fillrect(2, 2, 4, 4);
-  lcd.fillrect(2, 27, 4, 29);
-  lcd.fillrect(61, 2, 63, 4);
-  lcd.fillrect(61, 27, 63, 29);
-  lcd.line(65, 0, 65, 31);
-  lcd.circle(33, 15, 10);
-  lcd.circle(33, 15, 6);
-  lcd.fillcircle(33, 15, 3);
-  lcd.update();
-  lcd.update(AUTO);
-  // creating description
-  lcd.locate(70, 1);
-  lcd.font((unsigned char*)ArialR12x14);
-  lcd.printf("mbed");
-  lcd.locate(70, 13);
-  lcd.font((unsigned char*)Small_7);
-  lcd.printf("NHD");
-  lcd.locate(70, 22);
-  lcd.printf("C12832A1Z");
+using namespace std::chrono_literals;
 
-  ThisThread::sleep_for(1s);
-  lcd.display(CONTRAST, 16); // contrast low
-  ThisThread::sleep_for(1s);
-  lcd.display(CONTRAST, 40); // contrast high
-  ThisThread::sleep_for(1s);
-  lcd.display(CONTRAST);     // contrast default
-  ThisThread::sleep_for(1s);
-  lcd.display(OFF);          // display off
-  ThisThread::sleep_for(1s);
-  lcd.display(ON);           // display on
-  ThisThread::sleep_for(1s);
-  lcd.display(SLEEP);        // display sleep mode
-  ThisThread::sleep_for(1s);
-  lcd.display(ON);
+//LM75B
+I2C i2c(p28, p27); // SDA=p28, SCL=p27, from Application Board schematic
+const int LM75B_ADDR = 0x90;  // 0x48 << 1 = 0x90, from datasheet
+const char REG_TEMP = 0x00;// from datasheet
 
-  while(1) {                 // main loop
-    lcd.display(INVERT);     // display inverted
-    lcd.display(BOTTOM);     // display rotated
+DigitalOut statusLed(LED1);
+
+int main() {  
+    i2c.frequency(100000);
+    
+    lcd.cls();
+    lcd.locate(0, 0);
+    lcd.printf("LM75B temperature. ");
     ThisThread::sleep_for(2s);
-    lcd.display(DEFAULT);    // display normal
-    lcd.display(TOPVIEW);    // display normal orientation
-    ThisThread::sleep_for(2s);
+    
+    while(1) {
+        char cmd = REG_TEMP;
+        char data[2];
+        
+        i2c.write(LM75B_ADDR, &cmd, 1, true);
+        i2c.read(LM75B_ADDR, data, 2);
+        
+        // Combine bytes: MSB contains D10-D3, LSB contains D2-D0 in bits 7-5
+        int16_t temp_raw = (int16_t)((data[0] << 8) | data[1]);
+        
+        // Shift right by 5 to align the 11-bit value
+        temp_raw = temp_raw >> 5;
+        
+        // Check if negative (bit 10 is sign bit for 11-bit number)
+        if (temp_raw & 0x0400) {  // If bit 10 is set
+            temp_raw |= 0xF800;    // Sign extend to 16-bit
+        }
+        
+        //convert to Celsius: 0.125°C per LSB
+        float temperature = temp_raw * 0.125;
+        
+        //split integer and decimal parts
+        int temp_int = (int)temperature;
+        int temp_dec = (int)((temperature - temp_int) * 100);
+        if(temp_dec < 0) temp_dec = -temp_dec;
+        
+        lcd.cls();
+        
+        lcd.locate(0, 0);
+        lcd.printf("Raw: %02X %02X", (unsigned char)data[0], (unsigned char)data[1]);
+        
+        lcd.locate(0, 10);
+        lcd.printf("11bit: %d", temp_raw);
+        
+        lcd.locate(0, 20);
+        lcd.printf("Temp: %d.%02d C", temp_int, temp_dec);
+        
+        statusLed = !statusLed;
+        ThisThread::sleep_for(1s);
     }
-  }
-
+}
