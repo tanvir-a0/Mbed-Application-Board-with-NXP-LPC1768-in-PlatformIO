@@ -1,7 +1,56 @@
-![alt text](image-1.png)
-![alt text](image.png)
-https://docs.platformio.org/en/latest/boards/nxplpc/lpc1768.html#board-nxplpc-lpc1768
-Have to press the button after uploading to see the effect. 
+# Application Board for mbed NXP LPC1768 — Practice Log
 
-Go to this website: https://studio.keil.arm.com/
+This repository tracks my hands-on practice with the mbed NXP LPC1768 Application Board. Each folder name represents a task or mini-project I completed. These are mostly PlatformIO projects. I also added the libraries I used in a separate folder.
+
+Important: All projects in this repository were built and flashed using PlatformIO (not Keil Studio). Many examples online use Keil Studio, but here everything targets PlatformIO in VS Code.
+
+## Keywords
+
+mbed, NXP LPC1768, LPC1768, mbed Application Board, PlatformIO, Keil Studio Cloud, mbed Studio, ARM Cortex-M3, C12832 LCD, LCD fonts, MMA7660, accelerometer, joystick, RGB LED, potentiometer, temperature sensor, SPI, I2C, PWM, ADC, Ethernet, WebSocket, USB host, USB-A, HID keyboard, HID mouse, MSCFileSystem, Snake game, debugging on LCD
+
+## Tasks Completed
+
+1. 1_blink — Basic LED blink on the LPC1768 board. (This is just cpp file, put it in the template code for running it)
+2. 2_serial_blink — LED blink with serial logging for timing/feedback. (This is just cpp file, put it in the template code for running it)
+3. 3_lcd_disply_testing — Initial bring-up of the C12832 LCD; printed text and simple graphics.
+4. 4_joystick_testing — Explored joystick input:
+	- simple_and_manual_code — Polled and debounced joystick manually.
+	- complex_code — Structured input handling and state management.
+5. 5_using_lcd_for_debugging_function — Used the LCD to display runtime variables and debug info.
+6. 6_using_the_speaker_with_the_display — Played tones/sound effects alongside on-screen updates.
+7. 7_testing_the_MMA7660 — Read accelerometer (MMA7660) values and visualized orientation.
+8. 8_rgb_led — Drove RGB LED with PWM for color mixing and effects.
+9. 9_temperature_sensor_not_calibrated_properly — Read temperature sensor; noted calibration offset still unresolved.
+10. 10_potentiometer_testing — Read analog input from a potentiometer and mapped to output.
+11. 11_snake_game_using_display_and_joystick — Built a simple Snake game on the LCD controlled by the joystick.
+12. 12_etharnet_connectivity_test — Attempted Ethernet connectivity tests (DHCP/requests basic checks).
+13. 13_testing_keyboard_output — Tested keyboard/HID-style output signaling from the board.
+14. 14_integrating_joystick_led_and_keyboard_output — Combined joystick input with RGB LED feedback and keyboard-style output.
+15. 15_mouse_display_joystick — Integrated mouse-style movement with display rendering and joystick control.
+16. 16_MMA7660_and_lcd_display — Combined accelerometer readings with LCD visualization.
+
+## Project Structure
+
+- Numbered folders — Individual tasks or demos (many as PlatformIO projects).
+- Library I Used/ — Support libraries for LCD, fonts, and MMA7660 used by several tasks.
+- Template Code/ — Starter PlatformIO scaffold used to spin up new tasks quickly.
+- Using Mbed Studio/ — Notes relevant to using Keil Studio/Mbed tooling.
+
+## Build & Run Notes
+
+- All tasks are PlatformIO-based. Open a task folder in VS Code and use PlatformIO to build and upload.
+- When using the PlatformIO Project Wizard, select Board: NXP mbed LPC1768 and Framework: Mbed.
+- After flashing, press the board button/reset to start the new program, if needed.
+- Board reference: https://docs.platformio.org/en/latest/boards/nxplpc/lpc1768.html#board-nxplpc-lpc1768 (The file is  also downloaded as PDF named platformI-board-nxplpc-lpc1768)
+- This is the board from the official website: https://os.mbed.com/components/mbed-Application-Board/ (This file is also downloaded as PDF named Official Documentation)
+- Keil Studio (online mbed tooling): https://studio.keil.arm.com/ (I tried to use it but I faced some problem. More details on that you can find in the "Using Mbed Studio/Keil Studio folder README.md)
+
+## Known Issues / Attempts
+
+- I tried implementing WebSocket communication using the Ethernet port and accessing the USB-A port (a pen drive) on the mbed application board but could not get either working. For USB, I wasn't able to set up the MSCFileSystem.
+
+## Gallery
+
+![LPC1768 Application Board](image-1.png)
+![PlatformIO Project Wizard — Board: NXP mbed LPC1768, Framework: Mbed](image.png)
 
