@@ -4,6 +4,8 @@ This repository tracks my hands-on practice with the mbed NXP LPC1768 Applicatio
 
 Important: All projects in this repository were built and flashed using PlatformIO (not Keil Studio). Many examples online use Keil Studio, but here everything targets PlatformIO in VS Code.
 
+Special thanks to my friend Samin Sadiq Orin for lending me his board, which I used to practice and test all the code on.
+
 ## Keywords
 
 mbed, NXP LPC1768, LPC1768, mbed Application Board, PlatformIO, Keil Studio Cloud, mbed Studio, ARM Cortex-M3, C12832 LCD, LCD fonts, MMA7660, accelerometer, joystick, RGB LED, potentiometer, temperature sensor, SPI, I2C, PWM, ADC, Ethernet, WebSocket, USB host, USB-A, HID keyboard, HID mouse, MSCFileSystem, Snake game, debugging on LCD
