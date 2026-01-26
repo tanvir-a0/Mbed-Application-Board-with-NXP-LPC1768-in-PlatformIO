@@ -52,28 +52,53 @@ mbed, NXP LPC1768, LPC1768, mbed Application Board, PlatformIO, Keil Studio Clou
 ## Gallery
 
 ### PlatformIO Configuration
-<img src="image.png" alt="PlatformIO Project Wizard — Board: NXP mbed LPC1768, Framework: Mbed" width="600">
+<img src="image.png" alt="PlatformIO Project Wizard — Board: NXP mbed LPC1768, Framework: Mbed" width="300">
+
+*PlatformIO Project Wizard — Board: NXP mbed LPC1768, Framework: Mbed*
 
 #### LCD Display Output
-<img src="images/showing_time_and_counter_in_serial_blink.jpg" alt="BUilt in display showing time and counter from blink program" width="600">
+<img src="images/showing_time_and_counter_in_serial_blink.jpg" alt="BUilt in display showing time and counter from blink program" width="300">
+
+*Built-in display showing time and counter from blink program*
 
 #### Speaker Testing
-<img src="images/playing_sound.png" alt="Playing sound with speaker and display (you can't hear image :) )" width="600">
+<img src="images/playing_sound.png" alt="Playing sound with speaker and display (you can't hear image :) )" width="300">
+
+*Playing sound with speaker and display (you can't hear image :) )*
 
 #### Accelerometer & LCD Display
-<img src="images/MMA7660_and_lcd.jpg" alt="MMA7660 accelerometer readings showing on the LCD display along with the bubble" width="600">
+<img src="images/MMA7660_and_lcd.jpg" alt="MMA7660 accelerometer readings showing on the LCD display along with the bubble" width="300">
+
+*MMA7660 accelerometer readings showing on the LCD display along with the bubble*
 
 #### Snake Game
-<img src="images/snake_game.png" alt="Snake game running on LCD display with joystick control" width="600">
+<img src="images/snake_game.png" alt="Snake game running on LCD display with joystick control" width="300">
+
+*Snake game running on LCD display with joystick control*
 
 #### Keyboard Output & HID
-<img src="images/keyboard_initialization.jpg" alt="Keyboard initialization on LCD" width="600">
-<img src="images/testing_keyboard_output_making_the_device_act_like_a_keyboard.jpg" alt="Testing keyboard output - device acting as keyboard" width="600">
-<img src="images/typing_as_a_keyboard.jpg" alt="Device typing as a keyboard" width="600">
+<img src="images/keyboard_initialization.jpg" alt="Keyboard initialization on LCD" width="300">
+
+*Keyboard initialization on LCD*
+
+<img src="images/testing_keyboard_output_making_the_device_act_like_a_keyboard.jpg" alt="Testing keyboard output - device acting as keyboard" width="300">
+
+*Testing keyboard output - device acting as keyboard*
+
+<img src="images/typing_as_a_keyboard.jpg" alt="Device typing as a keyboard" width="300">
+
+*Device typing as a keyboard*
 
 #### Ethernet Connectivity (Failed Attempt)
-<img src="images/display_showing_the_ip_note_this_experiment_failed.jpg" alt="Display showing IP address - note this experiment failed" width="600">
+<img src="images/display_showing_the_ip_note_this_experiment_failed.jpg" alt="Display showing IP address - note this experiment failed" width="300">
+
+*Display showing IP address - note this experiment failed*
 
 ### Setup & Board
-<img src="image-1.png" alt="LPC1768 Application Board" width="600">
-<img src="images/keil studio view in my laptop with my table.jpg" alt="Development setup with Keil Studio on laptop" width="600">
+<img src="image-1.png" alt="LPC1768 Application Board" width="300">
+
+*LPC1768 Application Board*
+
+<img src="images/keil studio view in my laptop with my table.jpg" alt="Development setup with Keil Studio on laptop" width="300">
+
+*Development setup with Keil Studio on laptop*
