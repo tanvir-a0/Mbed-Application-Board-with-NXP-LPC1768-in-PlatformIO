@@ -10,24 +10,24 @@ mbed, NXP LPC1768, LPC1768, mbed Application Board, PlatformIO, Keil Studio Clou
 
 ## Tasks Completed
 
-1. 1_blink — Basic LED blink on the LPC1768 board. (This is just cpp file, put it in the template code for running it)
-2. 2_serial_blink — LED blink with serial logging for timing/feedback. (This is just cpp file, put it in the template code for running it)
-3. 3_lcd_disply_testing — Initial bring-up of the C12832 LCD; printed text and simple graphics.
-4. 4_joystick_testing — Explored joystick input:
-	- simple_and_manual_code — Polled and debounced joystick manually.
-	- complex_code — Structured input handling and state management.
-5. 5_using_lcd_for_debugging_function — Used the LCD to display runtime variables and debug info.
-6. 6_using_the_speaker_with_the_display — Played tones/sound effects alongside on-screen updates.
-7. 7_testing_the_MMA7660 — Read accelerometer (MMA7660) values and visualized orientation.
-8. 8_rgb_led — Drove RGB LED with PWM for color mixing and effects.
-9. 9_temperature_sensor_not_calibrated_properly — Read temperature sensor; noted calibration offset still unresolved.
-10. 10_potentiometer_testing — Read analog input from a potentiometer and mapped to output.
-11. 11_snake_game_using_display_and_joystick — Built a simple Snake game on the LCD controlled by the joystick.
-12. 12_etharnet_connectivity_test — Attempted Ethernet connectivity tests (DHCP/requests basic checks).
-13. 13_testing_keyboard_output — Tested keyboard/HID-style output signaling from the board.
-14. 14_integrating_joystick_led_and_keyboard_output — Combined joystick input with RGB LED feedback and keyboard-style output.
-15. 15_mouse_display_joystick — Integrated mouse-style movement with display rendering and joystick control.
-16. 16_MMA7660_and_lcd_display — Combined accelerometer readings with LCD visualization.
+- [1_blink](1_blink/) — Basic LED blink on the LPC1768 board. (This is just cpp file, put it in the template code for running it)
+- [2_serial_blink](2_serial_blink/) — LED blink with serial logging for timing/feedback. (This is just cpp file, put it in the template code for running it)
+- [3_lcd_disply_testing](3_lcd_disply_testing/) — Initial bring-up of the C12832 LCD; printed text and simple graphics.
+- [4_joystick_testing](4_joystick_testing/) — Explored joystick input:
+	- [simple_and_manual_code](4_joystick_testing/simple_and_manual_code/) — Polled and debounced joystick manually.
+	- [complex_code](4_joystick_testing/complex_code/) — Structured input handling and state management.
+- [5_using_lcd_for_debugging_function](5_using_lcd_for_debugging_function/) — Used the LCD to display runtime variables and debug info.
+- [6_using_the_speaker_with_the_display](6_using_the_speaker_with_the_display/) — Played tones/sound effects alongside on-screen updates.
+- [7_testing_the_MMA7660](7_testing_the_MMA7660/) — Read accelerometer (MMA7660) values and visualized orientation.
+- [8_rgb_led](8_rgb_led/) — Drove RGB LED with PWM for color mixing and effects.
+- [9_temperature_sensor_not_calibrated_properly](9_temperature_sensor_not_calibrated_properly/) — Read temperature sensor; noted calibration offset still unresolved.
+- [10_potentiometer_testing](10_potentiometer_testing/) — Read analog input from a potentiometer and mapped to output.
+- [11_snake_game_using_display_and_joystick](11_snake_game_using_display_and_joystick/) — Built a simple Snake game on the LCD controlled by the joystick.
+- [12_etharnet_connectivity_test](12_etharnet_connectivity_test/) — Attempted Ethernet connectivity tests (DHCP/requests basic checks).
+- [13_testing_keyboard_output](13_testing_keyboard_output/) — Tested keyboard/HID-style output signaling from the board.
+- [14_integrating_joystick_led_and_keyboard_output](14_integrating_joystick_led_and_keyboard_output/) — Combined joystick input with RGB LED feedback and keyboard-style output.
+- [15_mouse_display_joystick](15_mouse_display_joystick/) — Integrated mouse-style movement with display rendering and joystick control.
+- [16_MMA7660_and_lcd_display](16_MMA7660_and_lcd_display/) — Combined accelerometer readings with LCD visualization.
 
 ## Project Structure
 
@@ -43,7 +43,7 @@ mbed, NXP LPC1768, LPC1768, mbed Application Board, PlatformIO, Keil Studio Clou
 - After flashing, press the board button/reset to start the new program, if needed.
 - Board reference: https://docs.platformio.org/en/latest/boards/nxplpc/lpc1768.html#board-nxplpc-lpc1768 (The file is  also downloaded as PDF named platformI-board-nxplpc-lpc1768)
 - This is the board from the official website: https://os.mbed.com/components/mbed-Application-Board/ (This file is also downloaded as PDF named Official Documentation)
-- Keil Studio (online mbed tooling): https://studio.keil.arm.com/ (I tried to use it but I faced some problem. More details on that you can find in the "Using Mbed Studio/Keil Studio folder README.md)
+- Keil Studio (online mbed tooling): https://studio.keil.arm.com/ (I tried to use it but I faced some problem. More details: [Using Mbed Studio or Keil Studio/README.md](Using%20Mbed%20Studio%20or%20Keil%20Studio/README.md))
 
 ## Known Issues / Attempts
 
